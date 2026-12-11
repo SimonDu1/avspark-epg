@@ -107,13 +107,13 @@ for (const p of programmes) {
 }
 
 console.log(`Guide: ${guidePath} (${(size / 1024).toFixed(0)} KB gz)`)
-console.log(`${'channel'.padEnd(26)} ${'24h'.padStart(5)} ${'total'.padStart(6)}`)
+console.log(`${'channel'.padEnd(26)} ${'id'.padEnd(30)} ${'24h'.padStart(5)} ${'total'.padStart(6)}`)
 let covered = 0
 for (const [id, name] of expected) {
   const n24 = next24h.get(id) ?? 0
   if (n24 > 0) covered++
   const flag = n24 > 0 ? '' : guideChannels.has(id) ? '  <- no programmes' : '  <- missing from guide'
-  console.log(`${name.slice(0, 26).padEnd(26)} ${String(n24).padStart(5)} ${String(total.get(id) ?? 0).padStart(6)}${flag}`)
+  console.log(`${name.slice(0, 26).padEnd(26)} ${id.slice(0, 30).padEnd(30)} ${String(n24).padStart(5)} ${String(total.get(id) ?? 0).padStart(6)}${flag}`)
 }
 const share = expected.size ? covered / expected.size : 0
 console.log(
@@ -121,10 +121,20 @@ console.log(
     `${programmes.length} programmes in total.`
 )
 
-// Coverage of the key channels, as a hint (does not fail the job).
-const sample = programmes
-  .filter(p => /^(TV2Sport[12]|VSport[123]|VSportPremierLeague)\.no$/.test(p.channel) && / - | vs\.? /i.test(p.title))
-  .slice(0, 5)
+// A few match-like titles per country, as a hint (does not fail the job).
+const sample = []
+const seenTitles = new Set()
+const perCountry = new Map()
+const KEY = /^(TV2Sport[12]\.|VSport[123]\.|VSportPremierLeague|SkySports|TNTSports|ZiggoSport|ESPN)/
+const byKeyFirst = [...programmes].sort((a, b) => KEY.test(b.channel) - KEY.test(a.channel))
+for (const p of byKeyFirst) {
+  if (!/ - | vs\.? | v /i.test(p.title) || seenTitles.has(p.title)) continue
+  const country = p.channel.split('@')[0].split('.').pop()
+  if ((perCountry.get(country) ?? 0) >= 2) continue
+  seenTitles.add(p.title)
+  perCountry.set(country, (perCountry.get(country) ?? 0) + 1)
+  sample.push(p)
+}
 if (sample.length) console.log(`Sample match titles:\n${sample.map(p => `  ${p.channel}: ${p.title}`).join('\n')}`)
 
 if (share < MIN_CHANNEL_SHARE)

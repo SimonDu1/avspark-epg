@@ -1,20 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Channel list for the iptv-org/epg grabber.
-  site_id values are copied from sites/<site>/<site>*.channels.xml in https://github.com/iptv-org/epg.
-  xmltv_id values are iptv-org database IDs where one exists (REX.no is not in the database).
-  The app stores mappings by xmltv_id: never change an existing one.
-  One entry per xmltv_id: allente first, other sites only for channels allente lacks.
+  site, site_id and lang are copied from sites/<site>/<site>*.channels.xml in https://github.com/iptv-org/epg.
+  xmltv_id is copied from the same file when it has one. Where the file leaves it empty, it is the
+  iptv-org database ID (or a similar made-up ID if the channel isn't in the database).
+  Exception: Eurosport 1/2 are listed upstream as Eurosport1.fr / Eurosport2.fr for every country,
+  so they get country-specific IDs here (Eurosport1.no, Eurosport1.nl, ...).
+  The element text is the display name written to the guide: the full, normal channel name, no HD/UHD.
+  The app stores mappings by xmltv_id: never change an existing one. Each xmltv_id appears once.
 -->
 <channels>
-  <!-- Norway: TV 2 -->
+  <!-- ===================== Norway (allente.no, rikstv.no) ===================== -->
   <channel site="allente.no" site_id="10099" lang="no" xmltv_id="TV2Sport1.no">TV 2 Sport 1</channel>
   <channel site="allente.no" site_id="10021" lang="no" xmltv_id="TV2Sport2.no">TV 2 Sport 2</channel>
   <channel site="allente.no" site_id="10029" lang="no" xmltv_id="TV2SportPremium.no">TV 2 Sport Premium</channel>
   <channel site="allente.no" site_id="10030" lang="no" xmltv_id="TV2SportPremium2.no">TV 2 Sport Premium 2</channel>
   <channel site="allente.no" site_id="10004" lang="no" xmltv_id="TV2Direkte.no">TV 2 Direkte</channel>
 
-  <!-- Norway: V sport -->
   <channel site="allente.no" site_id="50047" lang="no" xmltv_id="VSport1.no">V sport 1</channel>
   <channel site="rikstv.no" site_id="363" lang="no" xmltv_id="VSport2.no">V sport 2</channel>
   <channel site="allente.no" site_id="50081" lang="no" xmltv_id="VSport3.no">V sport 3</channel>
@@ -22,6 +24,7 @@
   <channel site="allente.no" site_id="10106" lang="no" xmltv_id="VSportPremierLeague.no">V sport Premier League</channel>
   <channel site="allente.no" site_id="10107" lang="no" xmltv_id="VSportPremierLeague1.no">V sport Premier League 1</channel>
   <channel site="allente.no" site_id="10108" lang="no" xmltv_id="VSportPremierLeague2.no">V sport Premier League 2</channel>
+  <!-- Shared Nordic channels (same site_id on allente.no/.se/.dk): listed once -->
   <channel site="allente.no" site_id="50105" lang="no" xmltv_id="VSportUltraHD.se">V sport Ultra HD</channel>
   <channel site="allente.no" site_id="50125" lang="no" xmltv_id="VSportLive1.se">V sport Live 1</channel>
   <channel site="allente.no" site_id="50126" lang="no" xmltv_id="VSportLive2.se">V sport Live 2</channel>
@@ -29,28 +32,80 @@
   <channel site="allente.no" site_id="50128" lang="no" xmltv_id="VSportLive4.se">V sport Live 4</channel>
   <channel site="allente.no" site_id="50129" lang="no" xmltv_id="VSportLive5.se">V sport Live 5</channel>
 
-  <!-- Norway: Eurosport -->
   <channel site="allente.no" site_id="10022" lang="no" xmltv_id="Eurosport.no">Eurosport Norge</channel>
-  <channel site="allente.no" site_id="10091" lang="no" xmltv_id="Eurosport1.fr">Eurosport 1</channel>
-  <channel site="allente.se" site_id="50055" lang="se" xmltv_id="Eurosport2.fr">Eurosport 2</channel>
+  <channel site="allente.no" site_id="10091" lang="no" xmltv_id="Eurosport1.no">Eurosport 1</channel>
+  <!-- allente.no has no Eurosport 2; the Nordic feed comes from allente.se -->
+  <channel site="allente.se" site_id="50055" lang="se" xmltv_id="Eurosport2.no">Eurosport 2</channel>
 
-  <!-- Norway: general channels with some sport -->
   <channel site="allente.no" site_id="10001" lang="no" xmltv_id="NRK1.no">NRK1</channel>
   <channel site="allente.no" site_id="10002" lang="no" xmltv_id="NRK2.no">NRK2</channel>
   <channel site="allente.no" site_id="10009" lang="no" xmltv_id="TVNorge.no">TVNorge</channel>
   <channel site="allente.no" site_id="10011" lang="no" xmltv_id="REX.no">REX</channel>
 
-  <!-- Sweden -->
-  <channel site="allente.se" site_id="50079" lang="se" xmltv_id="VSport1.se">V sport 1 (SE)</channel>
-  <channel site="allente.se" site_id="50078" lang="se" xmltv_id="VSportPremium.se">V sport Premium (SE)</channel>
-  <channel site="allente.se" site_id="50056" lang="se" xmltv_id="VSportFootball.se">V sport Football (SE)</channel>
+  <!-- ===================== Sweden (allente.se) ===================== -->
+  <channel site="allente.se" site_id="50079" lang="se" xmltv_id="VSport1.se">V sport 1</channel>
+  <channel site="allente.se" site_id="50078" lang="se" xmltv_id="VSportPremium.se">V sport Premium</channel>
+  <channel site="allente.se" site_id="50056" lang="se" xmltv_id="VSportFootball.se">V sport Football</channel>
   <channel site="allente.se" site_id="50048" lang="se" xmltv_id="VSportMotor.se">V sport Motor</channel>
   <channel site="allente.se" site_id="50060" lang="se" xmltv_id="TV4Fotboll.se">TV4 Fotboll</channel>
   <channel site="allente.se" site_id="20083" lang="se" xmltv_id="TV4Sportkanalen.se">TV4 Sportkanalen</channel>
   <channel site="allente.se" site_id="50061" lang="se" xmltv_id="TV4SportLive1.se">TV4 Sport Live 1</channel>
 
-  <!-- Denmark -->
+  <!-- ===================== Denmark (allente.dk) ===================== -->
   <channel site="allente.dk" site_id="30027" lang="da" xmltv_id="TV3Sport.dk">TV3 Sport</channel>
   <channel site="allente.dk" site_id="30032" lang="da" xmltv_id="TV3Plus.dk">TV3+</channel>
-  <channel site="allente.dk" site_id="30011" lang="da" xmltv_id="TV2Sport.dk">TV 2 Sport (DK)</channel>
+  <channel site="allente.dk" site_id="30011" lang="da" xmltv_id="TV2Sport.dk">TV 2 Sport</channel>
+
+  <!-- ===================== UK (sky.com, virginmedia.com) ===================== -->
+  <channel site="sky.com" site_id="GB#1701" lang="en" xmltv_id="SkySportsMainEvent.uk@HD">Sky Sports Main Event</channel>
+  <channel site="sky.com" site_id="GB#1096" lang="en" xmltv_id="SkySportsPremierLeague.uk@HD">Sky Sports Premier League</channel>
+  <channel site="sky.com" site_id="GB#3843" lang="en" xmltv_id="SkySportsFootball.uk@HD">Sky Sports Football</channel>
+  <channel site="sky.com" site_id="GB#3835" lang="en" xmltv_id="SkySportsF1.uk@HD">Sky Sports F1</channel>
+  <channel site="sky.com" site_id="GB#4090" lang="en" xmltv_id="SkySportsMix.uk@HD">Sky Sports Mix</channel>
+  <channel site="sky.com" site_id="GB#3858" lang="en" xmltv_id="SkySportsPlus.uk@HD">Sky Sports+</channel>
+  <channel site="sky.com" site_id="GB#1192" lang="en" xmltv_id="PremierSports1.ie@HD">Premier Sports 1</channel>
+  <channel site="sky.com" site_id="GB#1193" lang="en" xmltv_id="PremierSports2.ie@HD">Premier Sports 2</channel>
+  <!-- TNT Sports is not on sky.com, and tv24.co.uk (the spec's fallback) answers 403 to the grabber,
+       also from GitHub's runners. virginmedia.com is used instead. -->
+  <channel site="virgintvgo.virginmedia.com" site_id="1744" lang="en" xmltv_id="TNTSports1.uk@HD">TNT Sports 1</channel>
+  <channel site="virgintvgo.virginmedia.com" site_id="1745" lang="en" xmltv_id="TNTSports2.uk@HD">TNT Sports 2</channel>
+  <channel site="virgintvgo.virginmedia.com" site_id="1837" lang="en" xmltv_id="TNTSports3.uk@HD">TNT Sports 3</channel>
+  <channel site="virgintvgo.virginmedia.com" site_id="1405" lang="en" xmltv_id="TNTSports4.uk@HD">TNT Sports 4</channel>
+
+  <!-- ===================== Netherlands (ziggogo.tv, tvgids.nl) ===================== -->
+  <channel site="ziggogo.tv" site_id="NL_000014_019661" lang="nl" xmltv_id="ZiggoSport.nl@HD">Ziggo Sport</channel>
+  <channel site="ziggogo.tv" site_id="NL_000095_019371" lang="nl" xmltv_id="ZiggoSport2.nl@HD">Ziggo Sport 2</channel>
+  <channel site="ziggogo.tv" site_id="NL_000096_019382" lang="nl" xmltv_id="ZiggoSport3.nl@HD">Ziggo Sport 3</channel>
+  <channel site="ziggogo.tv" site_id="NL_000097_019370" lang="nl" xmltv_id="ZiggoSport4.nl@HD">Ziggo Sport 4</channel>
+  <channel site="ziggogo.tv" site_id="NL_000098_019255" lang="nl" xmltv_id="ZiggoSport5.nl@HD">Ziggo Sport 5</channel>
+  <channel site="ziggogo.tv" site_id="NL_000099_019256" lang="nl" xmltv_id="ZiggoSport6.nl@HD">Ziggo Sport 6</channel>
+  <channel site="ziggogo.tv" site_id="NL_000233_000000" lang="nl" xmltv_id="ZiggoSportExtra.nl@HD">Ziggo Sport Extra</channel>
+  <!-- Ziggo's live EPG carries ESPN only under NL_900016_019441, and ESPN 2-4 not at all: those come from tvgids.nl -->
+  <channel site="ziggogo.tv" site_id="NL_900016_019441" lang="nl" xmltv_id="ESPN.nl@HD">ESPN</channel>
+  <channel site="tvgids.nl" site_id="espn2" lang="nl" xmltv_id="ESPN2.nl@HD">ESPN 2</channel>
+  <channel site="tvgids.nl" site_id="espn3" lang="nl" xmltv_id="ESPN3.nl@HD">ESPN 3</channel>
+  <channel site="tvgids.nl" site_id="espn4" lang="nl" xmltv_id="ESPN4.nl@HD">ESPN 4</channel>
+  <channel site="ziggogo.tv" site_id="NL_000020_019432" lang="nl" xmltv_id="Eurosport1.nl">Eurosport 1</channel>
+  <channel site="ziggogo.tv" site_id="NL_000103_019581" lang="nl" xmltv_id="Eurosport2.nl">Eurosport 2</channel>
+
+  <!-- ===================== USA (directv.com, tvpassport.com): East Coast feeds ===================== -->
+  <channel site="directv.com" site_id="d1f76753-8507-4df5-bdeb-77ce20690d9d" lang="en" xmltv_id="ESPN.us">ESPN</channel>
+  <channel site="directv.com" site_id="fa09c7bf-b0bd-4976-9bab-c7e2c5021ade" lang="en" xmltv_id="ESPN2.us">ESPN2</channel>
+  <channel site="directv.com" site_id="78a8f90a-df4f-4fcf-be56-df27539c5ac4" lang="en" xmltv_id="ESPNU.us">ESPNU</channel>
+  <channel site="directv.com" site_id="2ec64545-91c5-4f3a-9934-d9633962fe3b" lang="en" xmltv_id="ESPNDeportes.us">ESPN Deportes</channel>
+  <channel site="directv.com" site_id="f86aec47-ea18-4de2-8f67-38384c91102a" lang="en" xmltv_id="FoxSports1.us">FS1</channel>
+  <channel site="directv.com" site_id="c710ec79-d8e0-4100-ae61-ab296cbb1fc0" lang="en" xmltv_id="FoxSports2.us">FS2</channel>
+  <channel site="directv.com" site_id="29878ad9-e93b-4b30-9d3f-cf04ca853914" lang="en" xmltv_id="Fox.us">FOX</channel>
+  <channel site="directv.com" site_id="51220e77-5010-4812-bc7f-b22d99b455a1" lang="en" xmltv_id="NBC.us">NBC</channel>
+  <channel site="directv.com" site_id="214a502e-c54a-4b61-8904-b4ce37c1e38a" lang="en" xmltv_id="USANetwork.us">USA Network</channel>
+  <channel site="directv.com" site_id="c1c37837-0e6e-4000-be5a-c2461e4a00c1" lang="en" xmltv_id="CBS.us">CBS</channel>
+  <channel site="directv.com" site_id="2945210e-6289-4402-be3a-6704b027ec50" lang="en" xmltv_id="CBSSportsNetworkUSA.us">CBS Sports Network</channel>
+  <channel site="directv.com" site_id="81eb963b-d26c-4a45-a525-1bdcd7655dda" lang="en" xmltv_id="Telemundo.us">Telemundo</channel>
+  <channel site="directv.com" site_id="b0453ac3-7a84-462d-8ef0-c1d66810b72c" lang="en" xmltv_id="Universo.us">Universo</channel>
+  <channel site="directv.com" site_id="94f35e95-f0d6-4967-874e-234e4ceaae8c" lang="en" xmltv_id="Univision.us">Univision</channel>
+  <channel site="directv.com" site_id="94f6ccab-c0c4-4011-b060-5f7205dc8528" lang="en" xmltv_id="TUDN.us">TUDN</channel>
+  <!-- directv.com has no East UniMás and no beIN Sports / beIN en Español -->
+  <channel site="tvpassport.com" site_id="unimas--network-eastern-hd/11522" lang="en" xmltv_id="UniMas.us">UniMás</channel>
+  <channel site="tvpassport.com" site_id="bein-sport-usa-hd/10854" lang="en" xmltv_id="beINSportsUSA.us@SD">beIN Sports</channel>
+  <channel site="tvpassport.com" site_id="bein-sport-en-espanol-hd/10856" lang="en" xmltv_id="beINSportsenEspanol.qa@SD">beIN Sports en Español</channel>
 </channels>
