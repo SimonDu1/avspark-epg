@@ -8,10 +8,9 @@ A GitHub Actions job rebuilds it every 6 hours and commits it here.
 Paste this into the app under **Settings → External guide URL**:
 
 ```
-https://raw.githubusercontent.com/<user>/avspark-epg/main/guide.xml.gz
+https://raw.githubusercontent.com/SimonDu1/avspark-epg/main/guide.xml.gz
 ```
 
-Replace `<user>` with the GitHub account that owns this repository.
 
 The file is gzipped XMLTV with 3 days of programmes. Channel IDs (`<channel id>`) are
 iptv-org database IDs such as `TV2Sport1.no` and `VSport1.no`. They never change, because the app stores its mappings by them.
