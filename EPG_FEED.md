@@ -27,6 +27,12 @@ The iptv-org `SITES.md` (checked Dec 2026) lists these working sources:
 | NO | `rikstv.no` (~80 channels) | Backup for NO channels Allente lacks or has broken data for |
 | SE | `allente.se`, `tv24.se` | Swedish fallback channels |
 | DK | `allente.dk` | Danish fallback channels |
+| UK | `sky.com` (~1,500 channels) | Sky Sports channels (Main Event, Football, F1, Mix, ...), Premier Sports 1/2 |
+| UK | `tv24.co.uk` (~1,070 channels) | Look here for channels missing from sky.com: Sky Sports Premier League, Sky Sports+, TNT Sports 1–4 |
+| NL | `ziggogo.tv` (~160 channels) | Ziggo Sport (Totaal, 1–6, Extra), ESPN 1–4, Eurosport 1/2 |
+| NL | `tvgids.nl`, `webtv.delta.nl` | Backups for NL channels |
+| US | `directv.com` (~1,150 channels) | **Primary for US**: ESPN, FS1, NBC, USA Network, CBS Sports Network, beIN, TUDN, ... |
+| US | `tvpassport.com`, `zap2it.com` | Backups for US channels. **Do not use `tvtv.us`**, which is marked broken. |
 
 Each site has a channel list at `sites/<site>/<site>.channels.xml` in iptv-org/epg, with the exact `site_id` and `xmltv_id` for every channel. **Read those files to build `channels.xml`. Never guess `site_id`s.**
 
@@ -44,9 +50,19 @@ Pick the matching entries from the site channel lists. Start with these, confirm
 
 **Denmark (allente.dk):** TV3 Sport, TV3+, V sport Ultra HD, TV 2 Sport (DK)
 
-**F1:** whichever channel carries Formula 1 in each country (in Norway, check V sport and Viaplay channels, for example "V sport Motor"). Include it so F1 works when the season starts.
+**UK (sky.com, falling back to tv24.co.uk):** Sky Sports Main Event, Sky Sports Premier League, Sky Sports Football, Sky Sports F1, Sky Sports Mix, Sky Sports+, TNT Sports 1, TNT Sports 2, TNT Sports 3, TNT Sports 4, Premier Sports 1, Premier Sports 2. Prefer the HD entry when a channel is listed twice.
 
-Keep the list to sports-relevant channels only (roughly 20–40), so runs are fast and the file stays small.
+**Netherlands (ziggogo.tv, falling back to tvgids.nl):** Ziggo Sport, Ziggo Sport 2–6, Ziggo Sport Extra, ESPN, ESPN 2, ESPN 3, ESPN 4. (Skip "Ziggo Sport Totaal" and "ESPN Compleet" if they are package or bundle entries with no own schedule.)
+
+**USA (directv.com, falling back to tvpassport.com or zap2it.com):** ESPN, ESPN2, ESPNU, ESPN Deportes, FS1, FS2, FOX, NBC, USA Network, CBS, CBS Sports Network, Telemundo, Universo, Univision, UniMás, TUDN, beIN Sports, beIN Sports en Español. US networks have several regional/time-zone feeds; pick the **East Coast** feed for each. US channels are for **football only**: from 2026 F1 in the US is streamed exclusively on Apple TV, so there's no US F1 channel to include.
+
+**F1:** whichever channel carries Formula 1 in each country (UK: Sky Sports F1) (in Norway, check V sport and Viaplay channels, for example "V sport Motor"). Include it so F1 works when the season starts.
+
+Keep the list to sports-relevant channels only (roughly 60–80 with UK, NL and US), so runs are fast and the file stays small.
+
+**Readable display names (required).** Some sources use abbreviated names (sky.com lists Sky Sports Football as `SkySp F'ball HD`). In `channels.xml` the text inside each `<channel>` element is the display name written to the guide, so **write the full, normal channel name** (`Sky Sports Football`, `TV 2 Sport 1`, `Ziggo Sport 2`), without HD/UHD suffixes. Keep `site`, `site_id`, `lang` and `xmltv_id` exactly as in the site file. The app matches guide channels to IPTV channels by these names.
+
+**Unique ids across countries.** Some channels exist in several countries (Eurosport, V sport, TV 2 Sport in NO and DK). Make sure each `xmltv_id` is unique and country-specific (for example `Eurosport1.no` vs `Eurosport1.nl`).
 
 If two sources have the same channel, include only one (allente first) to avoid duplicate `xmltv_id`s.
 
