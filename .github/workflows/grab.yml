@@ -1,0 +1,69 @@
+name: grab
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: grab
+  cancel-in-progress: false
+
+jobs:
+  grab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out this repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          # iptv-org/epg's own CI uses Node 22 (an LTS line); keep in step with it.
+          node-version: 22
+
+      - name: Get iptv-org/epg
+        run: |
+          git clone --depth 1 https://github.com/iptv-org/epg.git "$RUNNER_TEMP/epg"
+          cd "$RUNNER_TEMP/epg"
+          npm install --no-audit --no-fund
+          echo "iptv-org/epg at $(git rev-parse --short HEAD)"
+
+      - name: Grab guide (3 days)
+        working-directory: ${{ runner.temp }}/epg
+        run: |
+          npm run grab --- \
+            --channels="$GITHUB_WORKSPACE/channels.xml" \
+            --output="$RUNNER_TEMP/out/guide.xml" \
+            --days=3 \
+            --gzip \
+            --maxConnections=3
+
+      - name: Repair titles
+        run: node scripts/fix-titles.mjs "$RUNNER_TEMP/out/guide.xml.gz"
+
+      - name: Validate
+        id: validate
+        run: node scripts/validate.mjs "$RUNNER_TEMP/out/guide.xml.gz" channels.xml
+
+      - name: Commit if changed
+        env:
+          CHANNELS: ${{ steps.validate.outputs.channels }}
+          PROGRAMMES: ${{ steps.validate.outputs.programmes }}
+        run: |
+          cp "$RUNNER_TEMP/out/guide.xml.gz" guide.xml.gz
+          # Compare the uncompressed XML: gzip headers differ between runs even for identical data.
+          if git cat-file -e HEAD:guide.xml.gz 2>/dev/null && \
+             cmp -s <(git show HEAD:guide.xml.gz | gunzip) <(gunzip -c guide.xml.gz); then
+            echo "Guide unchanged, nothing to commit."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add guide.xml.gz
+          git commit -m "guide: ${CHANNELS} channels, ${PROGRAMMES} programmes"
+          git push
