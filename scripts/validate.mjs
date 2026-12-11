@@ -125,7 +125,7 @@ console.log(
 const sample = []
 const seenTitles = new Set()
 const perCountry = new Map()
-const KEY = /^(TV2Sport[12]|VSport[123]|VSportPremierLeague|SkySports|TNTSports|ZiggoSport|ESPN)[.0-9]/
+const KEY = /^(TV2Sport[12]\.|VSport[123]\.|VSportPremierLeague|SkySports|TNTSports|ZiggoSport|ESPN)/
 const byKeyFirst = [...programmes].sort((a, b) => KEY.test(b.channel) - KEY.test(a.channel))
 for (const p of byKeyFirst) {
   if (!/ - | vs\.? | v /i.test(p.title) || seenTitles.has(p.title)) continue
