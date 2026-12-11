@@ -1,6 +1,7 @@
 # avspark-epg
 
-A small XMLTV guide for the Norwegian and Nordic sports channels the Avspark app follows.
+A small XMLTV guide for the sports channels the Avspark app follows: Norway, Sweden, Denmark,
+the UK, the Netherlands and the US (football only), about 78 channels.
 A GitHub Actions job rebuilds it every 6 hours and commits it here.
 
 ## Feed URL
@@ -12,8 +13,13 @@ https://raw.githubusercontent.com/SimonDu1/avspark-epg/main/guide.xml.gz
 ```
 
 
-The file is gzipped XMLTV with 3 days of programmes. Channel IDs (`<channel id>`) are
-iptv-org database IDs such as `TV2Sport1.no` and `VSport1.no`. They never change, because the app stores its mappings by them.
+The file is gzipped XMLTV with 3 days of programmes (tvgids.nl channels: about 1 day).
+
+- **Channel IDs** (`<channel id>`) come from the iptv-org site files, or the iptv-org database where the
+  site file has none, for example `TV2Sport1.no`, `SkySportsF1.uk@HD`, `ESPN.us`. Each one is unique
+  and country-specific (`Eurosport1.no` vs `Eurosport1.nl`). They never change, because the app stores its mappings by them.
+- **Display names** are the full channel names (`Sky Sports Football`, not sky.com's `SkySp F'ball HD`),
+  without HD suffixes. The same name can appear in more than one country (`ESPN` in NL and US, `V sport 1` in NO and SE).
 
 ## How it works
 
@@ -27,21 +33,32 @@ iptv-org database IDs such as `TV2Sport1.no` and `VSport1.no`. They never change
 
 ## Sources
 
-| Site | Used for |
-|---|---|
-| `allente.no` | Main source for Norwegian channels |
-| `rikstv.no` | V sport 2 (not on allente.no) |
-| `allente.se` | Swedish channels and Eurosport 2 |
-| `allente.dk` | Danish channels |
+| Country | Site | Used for |
+|---|---|---|
+| NO | `allente.no` | Main source for Norwegian channels |
+| NO | `rikstv.no` | V sport 2 (not on allente.no) |
+| SE | `allente.se` | Swedish channels, and Eurosport 2 for Norway |
+| DK | `allente.dk` | Danish channels |
+| UK | `sky.com` | Sky Sports channels, Premier Sports 1/2 |
+| UK | `virgintvgo.virginmedia.com` | TNT Sports 1–4 (tv24.co.uk blocks the grabber with 403) |
+| NL | `ziggogo.tv` | Ziggo Sport channels, ESPN, Eurosport 1/2 |
+| NL | `tvgids.nl` | ESPN 2–4 (not in Ziggo's EPG) |
+| US | `directv.com` | ESPN, FS1, NBC, CBS and other US channels (East Coast feeds) |
+| US | `tvpassport.com` | UniMás (East), beIN Sports, beIN Sports en Español (not on directv.com) |
+
+directv.com only answers requests from the US. Grabbing it from elsewhere (for example a
+local test in Norway) gives 403 errors, but it works on GitHub's US-based runners. Don't use `tvtv.us`, which is marked broken upstream.
 
 ## Adding a channel
 
 1. Find the channel in iptv-org/epg's site list, for example
    [`sites/allente.no/allente.no_no.channels.xml`](https://github.com/iptv-org/epg/blob/master/sites/allente.no/allente.no_no.channels.xml).
    Copy its `site` and `site_id` exactly. Don't guess `site_id`s.
-2. Set `xmltv_id` to the channel's ID in the [iptv-org database](https://iptv-org.github.io/) (for example `TV2Sport1.no`),
-   or make up a similar stable ID if it isn't listed. Each `xmltv_id` must appear only once.
-   Prefer allente over other sites for the same channel.
+2. Keep `site`, `site_id`, `lang` and `xmltv_id` exactly as in the site file. If its `xmltv_id` is empty,
+   use the channel's ID in the [iptv-org database](https://iptv-org.github.io/) (for example `TV2Sport1.no`),
+   or make up a similar one. Each `xmltv_id` must appear only once and be country-specific.
+   Write the full, normal channel name as the element text (no HD/UHD): it becomes the display name in the guide.
+   Prefer the primary site for the country (see Sources) over its fallbacks.
 3. Add the line to `channels.xml` and run the workflow by hand to check the log.
 
 To test locally (Node 22):

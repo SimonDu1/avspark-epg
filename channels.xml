@@ -56,7 +56,7 @@
   <channel site="allente.dk" site_id="30032" lang="da" xmltv_id="TV3Plus.dk">TV3+</channel>
   <channel site="allente.dk" site_id="30011" lang="da" xmltv_id="TV2Sport.dk">TV 2 Sport</channel>
 
-  <!-- ===================== UK (sky.com, tv24.co.uk) ===================== -->
+  <!-- ===================== UK (sky.com, virginmedia.com) ===================== -->
   <channel site="sky.com" site_id="GB#1701" lang="en" xmltv_id="SkySportsMainEvent.uk@HD">Sky Sports Main Event</channel>
   <channel site="sky.com" site_id="GB#1096" lang="en" xmltv_id="SkySportsPremierLeague.uk@HD">Sky Sports Premier League</channel>
   <channel site="sky.com" site_id="GB#3843" lang="en" xmltv_id="SkySportsFootball.uk@HD">Sky Sports Football</channel>
@@ -65,11 +65,12 @@
   <channel site="sky.com" site_id="GB#3858" lang="en" xmltv_id="SkySportsPlus.uk@HD">Sky Sports+</channel>
   <channel site="sky.com" site_id="GB#1192" lang="en" xmltv_id="PremierSports1.ie@HD">Premier Sports 1</channel>
   <channel site="sky.com" site_id="GB#1193" lang="en" xmltv_id="PremierSports2.ie@HD">Premier Sports 2</channel>
-  <!-- TNT Sports is not on sky.com. tv24.co.uk still uses the old BT Sport slugs (TNT Sports 4 = bt-sport-espn) -->
-  <channel site="tv24.co.uk" site_id="bt-sport-1-hd" lang="en" xmltv_id="TNTSports1.uk">TNT Sports 1</channel>
-  <channel site="tv24.co.uk" site_id="bt-sport-2-hd" lang="en" xmltv_id="TNTSports2.uk">TNT Sports 2</channel>
-  <channel site="tv24.co.uk" site_id="bt-sport-3-hd" lang="en" xmltv_id="TNTSports3.uk">TNT Sports 3</channel>
-  <channel site="tv24.co.uk" site_id="bt-sport-espn-hd" lang="en" xmltv_id="TNTSports4.uk">TNT Sports 4</channel>
+  <!-- TNT Sports is not on sky.com, and tv24.co.uk (the spec's fallback) answers 403 to the grabber,
+       also from GitHub's runners. virginmedia.com is used instead. -->
+  <channel site="virgintvgo.virginmedia.com" site_id="1744" lang="en" xmltv_id="TNTSports1.uk@HD">TNT Sports 1</channel>
+  <channel site="virgintvgo.virginmedia.com" site_id="1745" lang="en" xmltv_id="TNTSports2.uk@HD">TNT Sports 2</channel>
+  <channel site="virgintvgo.virginmedia.com" site_id="1837" lang="en" xmltv_id="TNTSports3.uk@HD">TNT Sports 3</channel>
+  <channel site="virgintvgo.virginmedia.com" site_id="1405" lang="en" xmltv_id="TNTSports4.uk@HD">TNT Sports 4</channel>
 
   <!-- ===================== Netherlands (ziggogo.tv, tvgids.nl) ===================== -->
   <channel site="ziggogo.tv" site_id="NL_000014_019661" lang="nl" xmltv_id="ZiggoSport.nl@HD">Ziggo Sport</channel>
